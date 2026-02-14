@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    .page {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        color: white;
+        position: absolute;
+        transition: 1s;
+    }
+
+    /* PAGE 1 */
+    #page1 {
+        background: linear-gradient(to top right, #ff758c, #ff7eb3);
+    }
+
+    img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin-top: 20px;
+        box-shadow: 0 0 30px rgba(255,255,255,0.8);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4e8a;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* PAGE 2 */
+    #page2 {
+        background: linear-gradient(to top right, #ff4e8a, #ff99c8);
+        left: 100%;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        font-size: 18px;
+        max-width: 350px;
+    }
+
+    li {
+        margin: 15px 0;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1>Happy Valentine, w tau gaada yang ngucapin lu </h1>
+    <p>You’re the best part of my day ✨</p>
+
+    <img src="jco.png.jpeg" alt="foto bayi umur 20">
+
+    <li> smangat y kerja nyaa donat </li>
+    <li> lu pasti ga mandi kan berangkat kerja</li>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>all about jco </h1>
+
+    <ul>
+        <li>1. ofc mood swing nya parah bgt </li>
+        <li>2. orangnya gbisa dibentak </li>
+        <li>3. Random bgt anjg, </li>
+        <li>4. males bgt mandi. woii mandii bau ketek lu ampe sini ni </li>
+        <li>5. lu lucu si jujur#izin </li>
+        <li>6. ngedip dikit tidur jir, (bgke lah semalem w kirain lu lgi scroll tt makanya g ngangkat call w)</li>
+        
+        <li>LET'S GET TO KNOW MORE DEEPLY BTW </li>
+    </ul>
+
+
+    <button onclick="backPage()">⬅️ Back</button>
+</div>
+
+<script>
+function nextPage() {
+    document.getElementById("page1").style.left = "-100%";
+    document.getElementById("page2").style.left = "0";
+}
+
+function backPage() {
+    document.getElementById("page1").style.left = "0";
+    document.getElementById("page2").style.left = "100%";
+}
+</script>
+<script>
+// Bunga untuk semua halaman
+for (let i = 0; i < 25; i++) {
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 5 + 3) + "s";
+    flower.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(flower);
+}
+</script>
+</body>
+</html>
